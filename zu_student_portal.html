@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>بوابة الطالب - جامعه الزقازيق</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green-dark: #1a4a2e;
+    --green-mid: #2d6a4f;
+    --green-light: #40916c;
+    --gold: #c8a84b;
+    --gold-light: #e9c46a;
+    --brown: #5c3d1e;
+    --bg: #f0ebe1;
+    --white: #fff;
+    --text: #1a1a1a;
+    --gray: #888;
+    --fail: #c0392b;
+    --pass: #1a7a3a;
+    --low: #e67e22;
+  }
+  body { font-family: 'Cairo', sans-serif; background: var(--bg); min-height: 100vh; }
+
+  /* LOGIN PAGE */
+  #loginPage {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    background: #c8c8c8;
+    position: relative; overflow: hidden;
+  }
+  #loginPage::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(40,100,60,0.13) 0%, transparent 70%);
+  }
+  .login-card {
+    background: #5c3d1e;
+    border-radius: 22px;
+    padding: 42px 50px 50px;
+    width: 340px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    position: relative; z-index: 2;
+    animation: fadeUp 0.6s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .login-title { color: var(--white); text-align: center; font-size: 1.45rem; font-weight: 700; margin-bottom: 30px; }
+  .login-field {
+    background: #7a5230; border: none; border-radius: 30px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px; margin-bottom: 16px;
+    direction: rtl;
+  }
+  .login-field input {
+    background: none; border: none; outline: none;
+    color: var(--white); font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem; width: 100%; text-align: right;
+    direction: rtl;
+  }
+  .login-field input::placeholder { color: rgba(255,255,255,0.65); }
+  .login-field svg { flex-shrink: 0; opacity: 0.7; }
+  .login-btn {
+    background: var(--green-dark); color: var(--white);
+    border: none; border-radius: 30px; width: 100%;
+    padding: 14px; font-family: 'Cairo', sans-serif;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    margin-top: 10px; letter-spacing: 1px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .login-btn:hover { background: var(--green-light); transform: translateY(-1px); }
+  .login-error { color: #ff8a8a; text-align: center; font-size: 0.88rem; margin-top: 10px; min-height: 18px; }
+  .zu-label { position: absolute; top: 28px; right: 40px; font-size: 1.1rem; font-weight: 900; color: var(--green-dark); font-family: 'Cairo', sans-serif; }
+  .eq-label { position: absolute; top: 30px; left: 40px; font-size: 0.95rem; color: #555; font-family: 'Cairo', sans-serif; }
+
+  /* GRADES PAGE */
+  #gradesPage { display: none; min-height: 100vh; background: var(--bg); }
+  .header {
+    background: linear-gradient(135deg, var(--green-dark) 60%, var(--green-mid));
+    color: white; padding: 0 30px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .header-title { font-size: 1.1rem; font-weight: 700; }
+  .header-sub { font-size: 0.8rem; opacity: 0.8; }
+  .logout-btn {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; border-radius: 20px; padding: 6px 18px;
+    font-family: 'Cairo', sans-serif; font-size: 0.85rem; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,0.28); }
+
+  .student-info-bar {
+    background: white; border-bottom: 2px solid var(--gold);
+    padding: 14px 30px; display: flex; gap: 40px; flex-wrap: wrap;
+    font-size: 0.88rem; color: var(--text);
+  }
+  .info-item { display: flex; gap: 6px; align-items: center; }
+  .info-label { color: var(--gray); }
+  .info-val { font-weight: 700; color: var(--green-dark); }
+
+  .main { padding: 24px 20px; max-width: 900px; margin: 0 auto; }
+
+  .semester-block { margin-bottom: 28px; }
+  .semester-header {
+    background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+    color: white; border-radius: 10px 10px 0 0;
+    padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.92rem; font-weight: 700;
+  }
+  .semester-header span { font-size: 0.82rem; font-weight: 400; opacity: 0.85; }
+  .cumulative-bar {
+    background: #e8f5ee; border: 1px solid #b7dfc7;
+    padding: 8px 18px; display: flex; gap: 30px; flex-wrap: wrap;
+    font-size: 0.84rem; color: var(--green-dark);
+  }
+  .cum-item b { color: var(--green-dark); }
+
+  table { width: 100%; border-collapse: collapse; background: white; }
+  table th {
+    background: var(--brown); color: white;
+    padding: 9px 10px; font-size: 0.82rem; font-weight: 700;
+    text-align: center; border: 1px solid #c0a070;
+  }
+  table td {
+    padding: 8px 10px; font-size: 0.82rem; text-align: center;
+    border: 1px solid #e0d5c5; color: var(--text);
+  }
+  table tr:nth-child(even) td { background: #f9f5ee; }
+  .grade-raseb { color: var(--pass); font-weight: 700; }
+  .grade-raseb-lahe { color: var(--low); font-weight: 700; }
+  .grade-ghayab { color: var(--fail); font-weight: 700; }
+  .grade-maqbol { color: #2980b9; font-weight: 700; }
+  .pass-x { color: var(--fail); font-weight: 900; font-size: 1rem; }
+  .pass-v { color: var(--pass); font-weight: 900; font-size: 1rem; }
+  .course-name { text-align: right; font-weight: 600; }
+  .footer-bar {
+    background: #e8f5ee; border: 1px solid #b7dfc7; border-top: none;
+    border-radius: 0 0 10px 10px; padding: 8px 18px;
+    display: flex; gap: 30px; font-size: 0.84rem; color: var(--green-dark);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="zu-label"> بيانات الطالب جامعه الزقازيق</div>
+  <div class="eq-label">Zagazig university</div>
+  <div class="login-card">
+    <div class="login-title">تسجيل الدخول</div>
+    <div class="login-field">
+      <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <input type="text" id="username" placeholder="كود الطالب" />
+    </div>
+    <div class="login-field">
+      <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <input type="password" id="password" placeholder="كلمة المرور" />
+    </div>
+    <button class="login-btn" onclick="doLogin()">دخـول</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<!-- GRADES PAGE -->
+<div id="gradesPage">
+  <div class="header">
+    <div>
+      <div class="header-title">بوابة الطالب — جامعة الزقازيق</div>
+      <div class="header-sub">قسم الرياضيات — نظام الساعات المعتمدة الفرقه الثانيه</div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">الخروج</button>
+  </div>
+
+  <div class="student-info-bar">
+    <div class="info-item"><span class="info-label">اسم الطالب:</span><span class="info-val">محمد وائل الأمير محمد احمد</span></div>
+    <div class="info-item"><span class="info-label">كود الطالب:</span><span class="info-val">20412024103260</span></div>
+    <div class="info-item"><span class="info-label">عام الالتحاق:</span><span class="info-val">2024-2025</span></div>
+    <div class="info-item"><span class="info-label">الجنسية:</span><span class="info-val">مصري</span></div>
+    <div class="info-item"><span class="info-label">تاريخ الميلاد:</span><span class="info-val">2006/07/26</span></div>
+  </div>
+
+  <div class="main">
+
+    <!-- Semester 1: 2024-2025 خريف -->
+    <div class="semester-block">
+      <div class="semester-header">
+        العام الأكاديمي: 2024-2025 &nbsp;|&nbsp; المستوى الأول / الفصل الدراسي الأول (الخريف) &nbsp;|&nbsp; القسم: شعبة الرياضيات
+        <span>الساعات المجازة: 7</span>
+      </div>
+      <div class="cumulative-bar">
+        <span>تراكمي الفصل: <b>المجموع 354.000 — النسبة 32.182 — النقاط 160.</b></span>
+        <span>نتيجة الفصل: <b>المجموع 120.000 — النسبة 20.000 — النقاط 290.</b></span>
+        <span>الساعات المجازة: <b>7</b></span>
+      </div>
+      <table>
+        <tr>
+          <th>م</th><th>كود المقرر</th><th>اسم المقرر</th><th>أعظمي</th><th>صغري</th><th>ساعات</th><th>نقاط</th><th>درجة</th><th>تقدير</th><th>ناجح</th>
+        </tr>
+        <tr><td>0</td><td>ع7</td><td class="course-name">إدارة المشروعات</td><td>100</td><td>60</td><td>2</td><td>1.00</td><td>60.00</td><td class="grade-maqbol">مقبول منخفض</td><td class="pass-v">✓</td></tr>
+        <tr><td>1</td><td>ر101</td><td class="course-name">تفاضل وتكامل (1)</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>54.00</td><td class="grade-raseb">مقبول منخفض</td><td class="pass-v">✓</td></tr>
+        <tr><td>2</td><td>ر103</td><td class="course-name">استاتيكا (1)</td><td>100</td><td>60</td><td>3</td><td>1.00</td><td>60.00</td><td class="grade-maqbol">مقبول منخفض</td><td class="pass-v">✓</td></tr>
+        <tr><td>3</td><td>ف101</td><td class="course-name">خواص مادة</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>30.00</td><td class="grade-raseb">مقبول</td><td class="pass-v">✓</td></tr>
+        <tr><td>4</td><td>ف103</td><td class="course-name">ضوء هندسي</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>41.00</td><td class="grade-raseb">مقبول</td><td class="pass-v">✓</td></tr>
+        <tr><td>5</td><td>ل101</td><td class="course-name">كيمياء عامة (1)</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+        <tr><td>6</td><td>ع2</td><td class="course-name">القضايا المجتمعية</td><td>100</td><td>60</td><td>2</td><td>2.50</td><td>75.00</td><td style="color:#1a7a3a;font-weight:700;">جيد جدا منخفض</td><td class="pass-v">✓</td></tr>
+      </table>
+      <div class="footer-bar"><span>الساعات المجازة لهذا الفصل: <b>16</b></span></div>
+    </div>
+
+    <!-- Semester 2: 2024-2025 ربيع -->
+    <div class="semester-block">
+      <div class="semester-header">
+        العام الأكاديمي: 2024-2025 &nbsp;|&nbsp; المستوى الأول / الفصل الدراسي الثاني (الربيع) &nbsp;|&nbsp; القسم: شعبة الرياضيات
+        <span>الساعات المجازة: 7</span>
+      </div>
+      <div class="cumulative-bar">
+        <span>تراكمي الفصل: <b>المجموع 354.000 — النسبة 32.182 — النقاط 160.</b></span>
+        <span>نتيجة الفصل: <b>المجموع 0 — النسبة 0</b></span>
+        <span>الساعات المجازة: <b>0</b></span>
+      </div>
+      <table>
+        <tr>
+          <th>م</th><th>كود المقرر</th><th>اسم المقرر</th><th>أعظمي</th><th>صغري</th><th>ساعات</th><th>نقاط</th><th>درجة</th><th>تقدير</th><th>ناجح</th>
+        </tr>
+        <tr><td>0</td><td>ع1</td><td class="course-name">اللغة الانجليزية للعلوم</td><td>100</td><td>60</td><td>2</td><td>0.00</td><td>54.00</td><td class="grade-raseb">راسب</td><td class="pass-x">X</td></tr>
+        <tr><td>1</td><td>ر102</td><td class="course-name">جبر وهندسة تحليلية</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+        <tr><td>2</td><td>ر104</td><td class="course-name">ديناميكا (1)</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+        <tr><td>3</td><td>ف106</td><td class="course-name">كهرباء ومغناطيسية</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+        <tr><td>4</td><td>ل102</td><td class="course-name">كيمياء عامة (2)</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+      </table>
+      <div class="footer-bar"><span>الساعات المجازة لهذا الفصل: <b>0</b></span></div>
+    </div>
+
+    <!-- Semester 3: 2025-2026 خريف -->
+    <div class="semester-block">
+      <div class="semester-header">
+        العام الأكاديمي: 2025-2026 &nbsp;|&nbsp; المستوى الأول / الفصل الدراسي الأول (الخريف) &nbsp;|&nbsp; القسم: شعبة الرياضيات
+        <span>الساعات المجازة: —</span>
+      </div>
+      <div class="cumulative-bar">
+        <span>تراكمي الفصل: <b>المجموع 339.000 — النسبة 30.818 — النقاط 160.</b></span>
+        <span>نتيجة الفصل: <b>المجموع 0 — النسبة 0</b></span>
+      </div>
+      <table>
+        <tr>
+          <th>م</th><th>كود المقرر</th><th>اسم المقرر</th><th>أعظمي</th><th>صغري</th><th>ساعات</th><th>نقاط</th><th>درجة</th><th>تقدير</th><th>ناجح</th>
+        </tr>
+        <tr><td>0</td><td>ر101</td><td class="course-name">تفاضل وتكامل (1)</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+        <tr><td>1</td><td>ف101</td><td class="course-name">خواص مادة</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-ghayab">غياب</td><td class="pass-x">X</td></tr>
+        <tr><td>2</td><td>ف103</td><td class="course-name">ضوء هندسي</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-raseb-lahe">راسب لائحة</td><td class="pass-x">X</td></tr>
+        <tr><td>3</td><td>ل101</td><td class="course-name">كيمياء عامة (1)</td><td>100</td><td>60</td><td>3</td><td>0.00</td><td>*</td><td class="grade-ghayab">غياب</td><td class="pass-x">X</td></tr>
+      </table>
+      <div class="footer-bar"><span>الساعات المجازة لهذا الفصل: <b>—</b></span></div>
+    </div>
+
+    <!-- Semester 2: 2024-2025 ربيع -->
+    <div class="semester-block">
+  <div class="semester-header">
+    العام الأكاديمي: 2025-2026  |  المستوى الثاني / الفصل الدراسي الاول (الخريف)  |  القسم:كيمياء و علوم حاسب: شعبة الرياضيات
+    <span>الساعات المجازة: 14</span>
+  </div>
+
+  <div class="cumulative-bar">
+    <span>تراكمي الفصل: <b>المجموع 354.000 — النسبة 32.182 — النقاط 160.</b></span>
+    <span>نتيجة الفصل: <b>المجموع 32.80 — النسبة 64.21%</b></span>
+    <span>الساعات المجازة: <b>14</b></span>
+  </div>
+
+  <table>
+    <tr>
+      <th>م</th><th>كود المقرر</th><th>اسم المقرر</th><th>أعظمي</th><th>صغري</th><th>ساعات</th><th>نقاط</th><th>درجة</th><th>تقدير</th><th>ناجح</th>
+    </tr>
+
+    <tr>
+      <td>0</td><td>ع1</td><td class="course-name">اللغة الانجليزية للعلوم</td>
+      <td>100</td><td>60</td><td>2</td><td>8.50</td><td>85.00</td><td>ممتاز</td><td>✔</td>
+    </tr>
+
+    <tr>
+      <td>1</td><td>ر102</td><td class="course-name">جبر وهندسة تحليلية</td>
+      <td>100</td><td>60</td><td>3</td><td>7.20</td><td>72.00</td><td>جيد جدًا</td><td>✔</td>
+    </tr>
+
+    <tr>
+      <td>2</td><td>ر104</td><td class="course-name">ديناميكا (1)</td>
+      <td>100</td><td>60</td><td>3</td><td>6.40</td><td>64.00</td><td>جيد</td><td>✔</td>
+    </tr>
+
+    <tr>
+      <td>3</td><td>ف106</td><td class="course-name">كهرباء ومغناطيسية</td>
+      <td>100</td><td>60</td><td>3</td><td>5.90</td><td>59.00</td><td>جيد</td><td>✔</td>
+    </tr>
+
+    <tr>
+      <td>4</td><td>ل102</td><td class="course-name">كيمياء عامة (2)</td>
+      <td>100</td><td>60</td><td>3</td><td>4.80</td><td>48.00</td><td>مقبول</td><td>✔</td>
+    </tr>
+  </table>
+
+  <div class="footer-bar">
+    <span>الساعات المجازة لهذا الفصل: <b>14</b></span>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script>
+function doLogin() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  const err = document.getElementById('loginError');
+  if (u === '20412024103260' && p === '30607261300792') {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('gradesPage').style.display = 'block';
+    err.textContent = '';
+  } else {
+    err.textContent = 'كود الطالب أو كلمة المرور غير صحيحة';
+  }
+}
+function doLogout() {
+  document.getElementById('gradesPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doLogin();
+});
+</script>
+</body>
+</html>
